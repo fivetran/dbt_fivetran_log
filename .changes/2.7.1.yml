@@ -1,0 +1,6 @@
+version: 2.7.1
+pr_number: 212
+bug_fixes:
+- description: "Removes the `dbt_utils.unique_combination_of_columns` test from [stg_fivetran_platform__incremental_mar](https://fivetran.github.io/dbt_fivetran_log/#!/model/model.fivetran_log.stg_fivetran_platform__incremental_mar). The test failed for connections whose historical monthly active row records were loaded both before and after the source began populating `connector_name`, which leaves two copies of the same measurement."
+  details:
+  - "Refer to [issue #212](https://github.com/fivetran/dbt_fivetran_log/issues/212) for details."

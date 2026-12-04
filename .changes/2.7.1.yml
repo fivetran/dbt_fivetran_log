@@ -2,4 +2,5 @@ version: 2.7.1
 pr_number: 213
 bug_fixes:
 - description: Removes the `dbt_utils.unique_combination_of_columns` test from `stg_fivetran_platform__incremental_mar`.
+  - details: Root cause will be addressed in the next release. This an interim fix to prevent dbt build failures.
 date: '2026-12-04'

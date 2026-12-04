@@ -1,3 +1,10 @@
+# dbt_fivetran_log v2.7.1
+
+[PR #213](https://github.com/fivetran/dbt_fivetran_log/pull/213) includes the following updates:
+
+## Bug Fix
+- Removes the `dbt_utils.unique_combination_of_columns` test from `stg_fivetran_platform__incremental_mar`.
+
 # dbt_fivetran_log v2.7.0
 
 [PR #210](https://github.com/fivetran/dbt_fivetran_log/pull/210) includes the following updates:

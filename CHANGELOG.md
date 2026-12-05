@@ -4,7 +4,7 @@
 
 ## Bug Fix
 - Removes the `dbt_utils.unique_combination_of_columns` test from `stg_fivetran_platform__incremental_mar`.
-  - Root cause will be addressed in the next release. This an interim fix to prevent dbt build failures.
+  - This is an interim fix for [#212](https://github.com/fivetran/dbt_fivetran_log/issues/212) to prevent dbt build failures. The root cause will be addressed in the next release.
 
 # dbt_fivetran_log v2.7.0
 

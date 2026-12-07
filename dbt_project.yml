@@ -1,6 +1,6 @@
 config-version: 2
 name: 'fivetran_log'
-version: '2.7.1'
+version: '2.8.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 
 models:
@@ -9,7 +9,7 @@ models:
     +schema: fivetran_platform
     staging:
       +schema: stg_fivetran_platform
-      +materialized: view
+      +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 
 vars:
   fivetran_log:

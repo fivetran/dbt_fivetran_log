@@ -29,7 +29,3 @@
 {% macro databricks__is_incremental_compatible() -%}
     {{ return(True) }}
 {% endmacro %}
-
-{% macro lakecompute__is_incremental_compatible() %}
-    {{ return(True) }}
-{% endmacro %}

@@ -1,0 +1,23 @@
+version: 2.7.2
+schema_data_changes:
+  entries:
+    - models:
+        - '[stg_fivetran_platform__incremental_mar](https://fivetran.github.io/dbt_fivetran_log/#!/model/model.fivetran_log.stg_fivetran_platform__incremental_mar)'
+        - '[fivetran_platform__mar_table_history](https://fivetran.github.io/dbt_fivetran_log/#!/model/model.fivetran_log.fivetran_platform__mar_table_history)'
+      change_type: Changed data
+      old: Every source record was returned, including repeated measurements
+      new: One record per connection, destination, schema, table, measured date, free type and sync type, keeping the most recently synced
+      notes: Monthly active rows are lower where the source held repeated measurements. Those connections were previously overstated.
+    - models:
+        - '[fivetran_platform__connection_daily_events](https://fivetran.github.io/dbt_fivetran_log/#!/model/model.fivetran_log.fivetran_platform__connection_daily_events)'
+      change_type: Changed data
+      old: '`count_schema_changes` returned the count of the most frequent schema change type for the day'
+      new: '`count_schema_changes` returns the total of all schema change types for the day'
+      notes: Counts are higher on days with more than one type of schema change. Affects Snowflake, Postgres, Redshift and DuckDB.
+under_the_hood:
+  - description: Restores the `dbt_utils.unique_combination_of_columns` test on `stg_fivetran_platform__incremental_mar`, which was removed in v2.7.1.
+contributors:
+  - name: Bishop Kammeraad
+    github_handle: porkedchop
+    contribution: Reported and fixed the schema change count.
+    pr_number: 205

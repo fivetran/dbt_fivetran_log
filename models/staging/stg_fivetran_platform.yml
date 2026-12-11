@@ -5,6 +5,17 @@ models:
     description: >
       Table of monthly active row (MAR) measurements recorded per table and date.
       Each measurement is cumulative for the month and includes all MAR types (paid, free, etc.).
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - connection_name
+              - destination_id
+              - schema_name
+              - table_name
+              - measured_date
+              - free_type
+              - sync_type
     columns:
       - name: connection_name
         description: Name of the measured connection. Coalesced with the DEPRECATED fields `connector_name` and `connector_id`.

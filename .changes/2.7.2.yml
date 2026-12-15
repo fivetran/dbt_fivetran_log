@@ -16,7 +16,7 @@ schema_data_changes:
       new: `count_schema_changes` returns the total of all schema change types for the day
       notes: Counts are higher on days with more than one type of schema change. Affects Snowflake, Postgres, Redshift and DuckDB.
 under_the_hood:
-  - description: Restores the `dbt_utils.unique_combination_of_columns` test on `stg_fivetran_platform__incremental_mar`, which was removed in v2.7.1.
+  - description: Restores the `dbt_utils.unique_combination_of_columns` test on `stg_fivetran_platform__incremental_mar`, which was removed in the [v2.7.1 release](https://github.com/fivetran/dbt_fivetran_log/releases/tag/v2.7.1).
 contributors:
   - name: Bishop Kammeraad
     github_handle: porkedchop

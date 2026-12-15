@@ -40,3 +40,6 @@ WaRnAfTgLeEfUl0000000000000=,2024-11-20 10:00:00.000,2024-11-20 12:00:00.000,aft
 SeVeReAfTgLeEfUl000000000000=,2024-11-20 11:00:00.000,2024-11-20 12:30:00.000,aft_gleeful,SEVERE,"{""message"":""Sync failed due to an authentication error""}",sync_failed,,syncaft2
 syncStatThisConn001=,2021-12-09 14:27:01.000,2021-12-09 20:30:54.000,this_connection,INFO,"{""extract_time_s"":12.5,""extract_volume_mb"":3.2,""process_time_s"":4.1,""process_volume_mb"":2.0,""load_time_s"":6.3,""load_volume_mb"":2.9,""total_time_s"":22.9}",sync_stats,,456abc
 syncStatAftGleeful01=,2024-11-19 16:27:01.000,2024-11-19 20:30:54.000,aft_gleeful,INFO,"{""extract_time_s"":8.0,""extract_volume_mb"":1.5,""process_time_s"":2.0,""process_volume_mb"":1.0,""load_time_s"":3.0,""load_volume_mb"":1.2,""total_time_s"":13.0}",sync_stats,,789xyz
+schemaChangeCreate01=,2021-12-09 10:00:00.000,2021-12-09 20:00:00.000,this_connection,INFO,"{""table"":""my_table""}",create_table,,
+schemaChangeCreate02=,2021-12-09 11:00:00.000,2021-12-09 20:00:00.000,this_connection,INFO,"{""table"":""other_table""}",create_table,,
+schemaChangeAlter01=,2021-12-09 12:00:00.000,2021-12-09 20:00:00.000,this_connection,INFO,"{""table"":""my_table""}",alter_table,,

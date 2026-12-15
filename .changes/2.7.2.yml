@@ -1,0 +1,16 @@
+version: 2.7.2
+pr_number: 215
+bug_fixes:
+  - description: Fixes duplicate records in `stg_fivetran_platform__incremental_mar`, which overstated monthly active rows in `fivetran_platform__mar_table_history`.
+    details:
+      - The model now returns one record per connection, destination, schema, table, measured date, free type and sync type, keeping the most recently synced.
+  - description: Fixes `count_schema_changes` in `fivetran_platform__connection_daily_events`, which returned the count of the most frequent schema change type for the day rather than the total of all schema change types.
+    details:
+      - Affects Snowflake, Postgres, Redshift and DuckDB.
+under_the_hood:
+  - description: Restores the `dbt_utils.unique_combination_of_columns` test on `stg_fivetran_platform__incremental_mar`, which was removed in the [v2.7.1 release](https://github.com/fivetran/dbt_fivetran_log/releases/tag/v2.7.1).
+contributors:
+  - name: Bishop Kammeraad
+    github_handle: porkedchop
+    contribution: Reported and fixed the schema change count.
+    pr_number: 205

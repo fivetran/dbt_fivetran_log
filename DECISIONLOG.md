@@ -39,6 +39,11 @@ For Quickstart transformations (`project_type = 'QUICKSTART'`), the `job_name` i
 ## Redshift connection limit in `fivetran_platform__transformation_run_log`
 The `connection_ids` and `connection_names` fields are derived by unnesting the `schedule.integrations` array from the run log. Most warehouses use a native lateral-unnest function with no cap, but Redshift has no such primitive, so the `fivetran_log_connection_ids_unnested` macro iterates the array indices with a generated numbers table that produces `0-99` — capping connections per transformation job at **100 on Redshift only**. A job referencing more than 100 connections has the overflow silently dropped (the run still appears, just with an incomplete connection list). We chose 100 as this should leave comfortable headroom.
 
+## Truncated run logs on Redshift in `fivetran_platform__transformation_run_log`
+Redshift limits a `varchar` value to 65,535 bytes. When a transformation run writes a longer log, `message_data` is cut off at that limit and is no longer valid JSON. These JSONs are read as null to prevent the model from failing.
+
+For these runs, `log_id`, `full_run_log` (cut off), and `transformation_status` are populated, and `transformation_status` comes from the log event type. Fields that come from the JSON, such as `transformation_id`, `transformation_name`, `started_at`, `ended_at`, and the model run counts, are null. The connection and destination fields are also null, because the `transformation_id` is needed to look them up. Anything after the cut is missing from the source table and also returns null.
+
 ## Null `started_at` for older transformation runs
 The `started_at` and `ended_at` fields in `fivetran_platform__transformation_run_log` are parsed from the top-level `startTime` and `endTime` keys in the run log. Older transformation run events do not include these top-level keys; instead, the timestamps are nested under `result.stepResults[0]`. For those older runs, `started_at` (and therefore `duration`) may be null, even though the run did capture a start time. We have chosen not to address this for now, since it only affects older/stale data.
 

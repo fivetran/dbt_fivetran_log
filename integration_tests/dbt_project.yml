@@ -1,5 +1,5 @@
 name: 'fivetran_log_integration_tests'
-version: '2.7.1'
+version: '2.7.2'
 
 config-version: 2
 profile: 'integration_tests'
@@ -92,6 +92,15 @@ seeds:
         time_stamp: timestamp
         message_data: "{{ 'super' if target.type == 'redshift' else 'json' }}"
         transformation_id: "{{ 'string' if target.type == 'bigquery' else 'varchar' }}"
+    log_truncated_json:
+      +enabled: "{{ target.type == 'redshift' }}"
+      +column_types:
+        _fivetran_synced: timestamp
+        time_stamp: timestamp
+        connection_id: varchar
+        message_data: varchar(65535)
+        transformation_id: varchar
+        sync_id: varchar
     transformation_runs:
       +column_types:
         measured_date: "{{ 'datetime2' if target.type == 'sqlserver' else 'timestamp' }}"

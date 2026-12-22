@@ -45,7 +45,7 @@
     select
         transformation_logs.transformation_id,
         json_extract_array_element_text(
-            json_extract_path_text(transformation_logs.full_run_log, 'schedule', 'integrations'),
+            json_extract_path_text(transformation_logs.full_run_log, 'schedule', 'integrations', true),
             numbers.n,
             true
         ) as connection_id
@@ -62,10 +62,10 @@
         ) ones
     ) numbers
     where numbers.n < json_array_length(
-        json_extract_path_text(transformation_logs.full_run_log, 'schedule', 'integrations'), true
+        json_extract_path_text(transformation_logs.full_run_log, 'schedule', 'integrations', true), true
     )
     and json_extract_array_element_text(
-        json_extract_path_text(transformation_logs.full_run_log, 'schedule', 'integrations'),
+        json_extract_path_text(transformation_logs.full_run_log, 'schedule', 'integrations', true),
         numbers.n,
         true
     ) != ''

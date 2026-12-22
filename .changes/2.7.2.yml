@@ -1,0 +1,4 @@
+version: 2.7.2
+pr_number: 216
+bug_fixes:
+  - description: "Fixes a `JSON parsing error` in `fivetran_platform__transformation_run_log` on Redshift. The error occurs when `message_data` in the `log` source table is cut off at Redshift's 65,535-byte limit, which leaves invalid JSON. See the [DECISIONLOG](https://github.com/fivetran/dbt_fivetran_log/blob/main/DECISIONLOG.md#truncated-run-logs-on-redshift-in-fivetran_platform__transformation_run_log) for details."

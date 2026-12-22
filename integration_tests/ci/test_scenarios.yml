@@ -29,6 +29,15 @@ test_scenarios:
     include_incremental: false
     warehouses: ["bigquery", "redshift", "postgres"]
 
+  - name: "log truncated json"
+    vars:
+      # the seed holds one transformation event whose message_data is cut off at 65,535 bytes,
+      # the Redshift varchar limit, so it is not valid JSON.
+      fivetran_platform_log_identifier: "log_truncated_json"
+      fivetran_platform_using_transformations: true
+    include_incremental: false
+    warehouses: ["redshift"]
+
   - name: "usage pricing enabled"
     vars:
       fivetran_platform__usage_pricing: true
